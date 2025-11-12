@@ -5,7 +5,7 @@ import android.text.TextUtils
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.example.firebase4.databinding.ActivityUpdateDataBinding // Assuming this is your binding class location
+import com.example.firebase4.databinding.ActivityUpdateDataBinding
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.FirebaseDatabase
@@ -21,7 +21,9 @@ class UpdateData : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityUpdateDataBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        supportActionBar?.title = "Update Data" // Use safe call to avoid crash if no action bar
+
+        // JUDUL DIATUR DI SINI
+        supportActionBar?.title = "Update Data"
 
         // Mendapatkan Instance autentikasi dan Referensi dari Database
         auth = FirebaseAuth.getInstance()
@@ -34,12 +36,12 @@ class UpdateData : AppCompatActivity() {
             val cekNIM = binding.newNim.text.toString()
             val cekNama = binding.newNama.text.toString()
             val cekJurusan = binding.newJurusan.text.toString()
-            val cekJenisKelamin = binding.newJenisKelamin.text.toString() // DITAMBAHKAN
-            val cekAlamat = binding.newAlamat.text.toString() // DITAMBAHKAN
+            val cekJenisKelamin = binding.newJenisKelamin.text.toString()
+            val cekAlamat = binding.newAlamat.text.toString()
 
             // Mengecek agar tidak ada data yang kosong, saat proses update
             if (cekNIM.isEmpty() || cekNama.isEmpty() || cekJurusan.isEmpty() ||
-                cekJenisKelamin.isEmpty() || cekAlamat.isEmpty()) { // DITAMBAHKAN
+                cekJenisKelamin.isEmpty() || cekAlamat.isEmpty()) {
                 Toast.makeText(
                     this@UpdateData,
                     "Data tidak boleh ada yang kosong",
@@ -50,7 +52,6 @@ class UpdateData : AppCompatActivity() {
                 Menjalankan proses update data.
                 Method Setter digunakan untuk mendapatkan data baru yang diinputkan User.
                 */
-                // DITAMBAHKAN (Konstruktor di-update)
                 val mahasiswaBaru = data_mahasiswa(cekNIM, cekNama, cekJurusan, cekJenisKelamin, cekAlamat)
                 updateMahasiswa(mahasiswaBaru)
             }
@@ -63,14 +64,14 @@ class UpdateData : AppCompatActivity() {
         val getNIM = intent.getStringExtra("dataNIM")
         val getNama = intent.getStringExtra("dataNama")
         val getJurusan = intent.getStringExtra("dataJurusan")
-        val getJenisKelamin = intent.getStringExtra("dataJenisKelamin") // DITAMBAHKAN
-        val getAlamat = intent.getStringExtra("dataAlamat") // DITAMBAHKAN
+        val getJenisKelamin = intent.getStringExtra("dataJenisKelamin")
+        val getAlamat = intent.getStringExtra("dataAlamat")
 
         binding.newNim.setText(getNIM)
         binding.newNama.setText(getNama)
         binding.newJurusan.setText(getJurusan)
-        binding.newJenisKelamin.setText(getJenisKelamin) // DITAMBAHKAN
-        binding.newAlamat.setText(getAlamat) // DITAMBAHKAN
+        binding.newJenisKelamin.setText(getJenisKelamin)
+        binding.newAlamat.setText(getAlamat)
     }
 
     // Proses Update data yang sudah ditentukan
@@ -89,8 +90,8 @@ class UpdateData : AppCompatActivity() {
                     binding.newNim.setText("")
                     binding.newNama.setText("")
                     binding.newJurusan.setText("")
-                    binding.newJenisKelamin.setText("") // DITAMBAHKAN
-                    binding.newAlamat.setText("") // DITAMBAHKAN
+                    binding.newJenisKelamin.setText("")
+                    binding.newAlamat.setText("")
                     Toast.makeText(this@UpdateData, "Data Berhasil diubah", Toast.LENGTH_SHORT).show()
                     finish()
                 }?.addOnFailureListener {

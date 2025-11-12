@@ -31,6 +31,8 @@ class MyListData : AppCompatActivity(), RecyclerViewAdapter.dataListener {
         setContentView(binding.root)
 
         recyclerView = binding.datalist
+
+        // JUDUL DIATUR DI SINI
         supportActionBar?.title = "Data Mahasiswa"
 
         auth = FirebaseAuth.getInstance()

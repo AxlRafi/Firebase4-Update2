@@ -24,6 +24,9 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // JUDUL DIUBAH DI SINI
+        supportActionBar?.title = "Welcome to CRUD"
+
         // Inisialisasi tombol
         binding.logout.setOnClickListener(this)
         binding.save.setOnClickListener(this)
@@ -53,12 +56,12 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
                 val getNIM = binding.nim.text.toString().trim()
                 val getNama = binding.nama.text.toString().trim()
                 val getJurusan = binding.jurusan.text.toString().trim()
-                val getJenisKelamin = binding.jenisKelamin.text.toString().trim() // DITAMBAHKAN
-                val getAlamat = binding.alamat.text.toString().trim() // DITAMBAHKAN
+                val getJenisKelamin = binding.jenisKelamin.text.toString().trim()
+                val getAlamat = binding.alamat.text.toString().trim()
 
                 // Cek kalau ada data kosong
                 if (isEmpty(getNIM) || isEmpty(getNama) || isEmpty(getJurusan) ||
-                    isEmpty(getJenisKelamin) || isEmpty(getAlamat)) { // DITAMBAHKAN
+                    isEmpty(getJenisKelamin) || isEmpty(getAlamat)) {
                     Toast.makeText(this, "Data tidak boleh kosong!", Toast.LENGTH_SHORT).show()
                     return
                 }
@@ -67,7 +70,6 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
                 val database = FirebaseDatabase.getInstance()
                 val getReference: DatabaseReference = database.reference
 
-                // DITAMBAHKAN (Konstruktor di-update)
                 val mahasiswa = data_mahasiswa(getNIM, getNama, getJurusan, getJenisKelamin, getAlamat)
 
                 getReference.child("Admin").child(getUserID).child("Mahasiswa").push()
@@ -77,8 +79,8 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
                             binding.nim.setText("")
                             binding.nama.setText("")
                             binding.jurusan.setText("")
-                            binding.jenisKelamin.setText("") // DITAMBAHKAN
-                            binding.alamat.setText("") // DITAMBAHKAN
+                            binding.jenisKelamin.setText("")
+                            binding.alamat.setText("")
                             Toast.makeText(this, "Data Tersimpan", Toast.LENGTH_SHORT).show()
                         } else {
                             Toast.makeText(this, "Gagal menyimpan data", Toast.LENGTH_SHORT).show()
